@@ -1,0 +1,19 @@
+flowchart TD
+A1["1: subtotal = 0"] --> A2["2: i = 0"]
+A2 --> A3{"3: i < precos.length"}
+A3 -->|sim| A4{"4: precos[i] >= 0"}
+A3 -->|fim do laco| A7{"7: vip e subtotal > 100"}
+A4 -->|sim| A5["5: subtotal += precos[i]"]
+A4 -->|nao| A6["6: i++"]
+A5 --> A6
+A6 --> A3
+A7 -->|sim| A8["8: subtotal = subtotal * 0.90"]
+A7 -->|nao| A9["9: total = subtotal + acrescimo"]
+A8 --> A9
+A9 --> A10{"10: total >= 0"}
+A10 -->|sim| A11["11: ultimoTotal = total; aprovado = true"]
+A10 -->|nao| A13(["13: return aprovado"])
+A11 --> A13
+A3 -.->|NPE| A12["12: catch RuntimeException vazio"]
+A9 -.->|NPE| A12
+A12 --> A13

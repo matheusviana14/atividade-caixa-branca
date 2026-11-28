@@ -1,0 +1,12 @@
+flowchart TD
+N1["1: acrescimo = 0"] --> N2{"2: switch pagamento"}
+N2 -->|PIX| N3["3: acrescimo = 0; break"]
+N2 -->|CREDITO| N4{"4: parcelas > 1"}
+N2 -->|default| N8["8: acrescimo = 0"]
+N4 -->|sim| N5["5: acrescimo = subtotal * 0.08"]
+N4 -->|nao| N6["6: acrescimo = subtotal * 0.03"]
+N5 --> N7["7: break"]
+N6 --> N7
+N3 --> N9(["9: return acrescimo"])
+N7 --> N9
+N8 --> N9
